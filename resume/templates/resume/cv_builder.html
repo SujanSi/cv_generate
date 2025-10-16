@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% if request.resolver_match.url_name == 'cv_add' %}Add Details to CV: {{ cv.title }}{% else %}Edit CV: {{ cv.title }}{% endif %}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        .form-section {
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            padding: 15px;
+        }
+        .form-section h3 {
+            margin: 0 0 10px;
+            font-size: 1.2em;
+        }
+        .errorlist {
+            color: red;
+            list-style: none;
+            padding: 0;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .messages {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+        .messages .success {
+            color: green;
+        }
+        .messages .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>{% if request.resolver_match.url_name == 'cv_add' %}Add Details to CV: {{ cv.title }}{% else %}Edit CV: {{ cv.title }}{% endif %}</h1>
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li class="{{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-section">
+            <h2>Intro</h2>
+            {{ intro_form.as_p }}
+            {% if intro_form.errors %}
+                <ul class="errorlist">
+                    {% for field, errors in intro_form.errors.items %}
+                        {% for error in errors %}
+                            <li>{{ field }}: {{ error }}</li>
+                        {% endfor %}
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+        <div class="form-section">
+            <h2>Summary</h2>
+            {{ summary_formset.management_form }}
+            {% for form in summary_formset %}
+                <div class="formset-entry">
+                    <h3>Summary Entry</h3>
+                    {{ form.as_p }}
+                    {% if form.errors %}
+                        <ul class="errorlist">
+                            {% for field, errors in form.errors.items %}
+                                {% for error in errors %}
+                                    <li>{{ field }}: {{ error }}</li>
+                                {% endfor %}
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+        <div class="form-section">
+            <h2>Experience</h2>
+            {{ experience_formset.management_form }}
+            {% for form in experience_formset %}
+                <div class="formset-entry">
+                    <h3>Experience Entry</h3>
+                    {{ form.as_p }}
+                    {% if form.errors %}
+                        <ul class="errorlist">
+                            {% for field, errors in form.errors.items %}
+                                {% for error in errors %}
+                                    <li>{{ field }}: {{ error }}</li>
+                                {% endfor %}
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+        <div class="form-section">
+            <h2>Education</h2>
+            {{ education_formset.management_form }}
+            {% for form in education_formset %}
+                <div class="formset-entry">
+                    <h3>Education Entry</h3>
+                    {{ form.as_p }}
+                    {% if form.errors %}
+                        <ul class="errorlist">
+                            {% for field, errors in form.errors.items %}
+                                {% for error in errors %}
+                                    <li>{{ field }}: {{ error }}</li>
+                                {% endfor %}
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+        <div class="form-section">
+            <h2>Projects</h2>
+            {{ project_formset.management_form }}
+            {% for form in project_formset %}
+                <div class="formset-entry">
+                    <h3>Project Entry</h3>
+                    {{ form.as_p }}
+                    {% if form.errors %}
+                        <ul class="errorlist">
+                            {% for field, errors in form.errors.items %}
+                                {% for error in errors %}
+                                    <li>{{ field }}: {{ error }}</li>
+                                {% endfor %}
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+        <div class="form-section">
+            <h2>Trainings</h2>
+            {{ training_formset.management_form }}
+            {% for form in training_formset %}
+                <div class="formset-entry">
+                    <h3>Training Entry</h3>
+                    {{ form.as_p }}
+                    {% if form.errors %}
+                        <ul class="errorlist">
+                            {% for field, errors in form.errors.items %}
+                                {% for error in errors %}
+                                    <li>{{ field }}: {{ error }}</li>
+                                {% endfor %}
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+        <div class="form-section">
+            <h2>Skills</h2>
+            {{ skill_formset.management_form }}
+            {% for form in skill_formset %}
+                <div class="formset-entry">
+                    <h3>Skill Entry</h3>
+                    {{ form.as_p }}
+                    {% if form.errors %}
+                        <ul class="errorlist">
+                            {% for field, errors in form.errors.items %}
+                                {% for error in errors %}
+                                    <li>{{ field }}: {{ error }}</li>
+                                {% endfor %}
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+        <div class="form-section">
+            <h2>Languages</h2>
+            {{ language_formset.management_form }}
+            {% for form in language_formset %}
+                <div class="formset-entry">
+                    <h3>Language Entry</h3>
+                    {{ form.as_p }}
+                    {% if form.errors %}
+                        <ul class="errorlist">
+                            {% for field, errors in form.errors.items %}
+                                {% for error in errors %}
+                                    <li>{{ field }}: {{ error }}</li>
+                                {% endfor %}
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+        <div class="form-section">
+            <h2>References</h2>
+            {{ reference_formset.management_form }}
+            {% for form in reference_formset %}
+                <div class="formset-entry">
+                    <h3>Reference Entry</h3>
+                    {{ form.as_p }}
+                    {% if form.errors %}
+                        <ul class="errorlist">
+                            {% for field, errors in form.errors.items %}
+                                {% for error in errors %}
+                                    <li>{{ field }}: {{ error }}</li>
+                                {% endfor %}
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+        <button type="submit">Save CV</button>
+    </form>
+    <a href="{% url 'cv_list' %}">Back to CV List</a>
+</body>
+</html>

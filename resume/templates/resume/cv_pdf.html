@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CV: {{ cv.title }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 20px;
+            padding: 0;
+        }
+        h1, h2, h3 {
+            color: #333;
+        }
+        .section {
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            padding: 15px;
+        }
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 1.5em;
+        }
+        .section h3 {
+            margin: 10px 0 5px;
+            font-size: 1.2em;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        ul li {
+            margin-bottom: 5px;
+        }
+        .no-data {
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <h1>{{ cv.title }}</h1>
+    <p><strong>Created At:</strong> {{ cv.created_at|date:"Y-m-d" }}</p>
+    
+    <div class="section">
+        <h2>Intro</h2>
+        {% if cv.intro %}
+            <p><strong>Name:</strong> {{ cv.intro.name }}</p>
+            <p><strong>Designation:</strong> {{ cv.intro.designation }}</p>
+            <p><strong>Phone:</strong> {{ cv.intro.number }}</p>
+            <p><strong>Email:</strong> {{ cv.intro.gmail }}</p>
+            <p><strong>Link:</strong> {% if cv.intro.link %}{{ cv.intro.link }}{% else %}N/A{% endif %}</p>
+        {% else %}
+            <p class="no-data">No intro details provided.</p>
+        {% endif %}
+    </div>
+
+    <div class="section">
+        <h2>Summary</h2>
+        {% for summary in cv.summaries.all %}
+            <div>
+                <h3>Summary</h3>
+                <p>{{ summary.description|linebreaks }}</p>
+            </div>
+        {% empty %}
+            <p class="no-data">No summaries provided.</p>
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <h2>Experience</h2>
+        {% for experience in cv.experiences.all %}
+            <div>
+                <h3>{{ experience.title }} at {{ experience.company }}</h3>
+                <p><strong>Period:</strong> {{ experience.period }}</p>
+                <p>{{ experience.details|linebreaks }}</p>
+            </div>
+        {% empty %}
+            <p class="no-data">No experiences provided.</p>
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <h2>Education</h2>
+        {% for education in cv.educations.all %}
+            <div>
+                <h3>{{ education.faculty }} at {{ education.school }}</h3>
+                <p><strong>Time Period:</strong> {{ education.timeperiod }}</p>
+                <p><strong>GPA:</strong> {{ education.gpa|default:"N/A" }}</p>
+            </div>
+        {% empty %}
+            <p class="no-data">No education details provided.</p>
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <h2>Projects</h2>
+        {% for project in cv.projects.all %}
+            <div>
+                <h3>{{ project.title }}</h3>
+                <p><strong>Link:</strong> {% if project.link %}{{ project.link }}{% else %}N/A{% endif %}</p>
+                <p>{{ project.description|linebreaks }}</p>
+            </div>
+        {% empty %}
+            <p class="no-data">No projects provided.</p>
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <h2>Trainings</h2>
+        {% for training in cv.trainings.all %}
+            <div>
+                <h3>{{ training.title }}</h3>
+                <p>{{ training.description|linebreaks }}</p>
+            </div>
+        {% empty %}
+            <p class="no-data">No trainings provided.</p>
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <h2>Skills</h2>
+        {% for skill in cv.skills.all %}
+            <ul>
+                <li>{{ skill.skill }}</li>
+            </ul>
+        {% empty %}
+            <p class="no-data">No skills provided.</p>
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <h2>Languages</h2>
+        {% for language in cv.languages.all %}
+            <ul>
+                <li>{{ language.language }}</li>
+            </ul>
+        {% empty %}
+            <p class="no-data">No languages provided.</p>
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <h2>References</h2>
+        {% for reference in cv.references.all %}
+            <div>
+                <h3>{{ reference.name }}</h3>
+                <p><strong>Contact:</strong> {{ reference.contact }}</p>
+                <p><strong>Designation:</strong> {{ reference.designation }}</p>
+            </div>
+        {% empty %}
+            <p class="no-data">No references provided.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>

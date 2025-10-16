@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My CVs</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        a {
+            color: #007bff;
+            text-decoration: none;
+            margin-right: 10px;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .messages {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+        .messages .success {
+            color: green;
+        }
+        .messages .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>My CVs</h1>
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li class="{{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    <a href="{% url 'cv_create' %}">Create CV</a>
+    <table>
+        <tr>
+            <th>Title</th>
+            <th>Created At</th>
+            <th>Actions</th>
+        </tr>
+        {% for cv in cvs %}
+        <tr>
+            <td>{{ cv.title }}</td>
+            <td>{{ cv.created_at|date:"Y-m-d" }}</td>
+            <td>
+                {% if not cv.intro and not cv.summaries.exists and not cv.experiences.exists and not cv.educations.exists and not cv.projects.exists and not cv.trainings.exists and not cv.skills.exists and not cv.languages.exists and not cv.references.exists %}
+                    <a href="{% url 'cv_add' cv.pk %}">Add</a> |
+                {% else %}
+                    <a href="{% url 'cv_edit' cv.pk %}">Edit</a> |
+                {% endif %}
+                <a href="{% url 'cv_detail' cv.pk %}">View</a> |
+                <a href="{% url 'cv_delete' cv.pk %}" onclick="return confirm('Are you sure you want to delete {{ cv.title }}?');">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3">No CVs found. Click "Create CV" to add one.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
